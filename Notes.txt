@@ -1,0 +1,19 @@
+14.0 Auth source: PAM, PVE, LDAP, Active Directory, OpenID
+14.1 /etc/pve/user.cfg: Name, Mail, Groups, Expiration Date, Note, Enabled, 2FA,
+    <userid@realm>
+14.1.1 Sysadmin/root: PAM, System Mails to this user, No Delete
+14.2 Many Groups per user
+14.3 API tokens: REST API, VM or System console, Can be revoked, Separated priv,
+    Full priv, expire timestamp, PVEAPIToken=USER@REALM!TOKENID=UUID
+14.4 Resource pool: Set of VMs contaninars and storage, permission handiling
+14.5 Auth realms: 
+14.5.1 PAM: System-wide, adduser, per node
+14.5.2 PVE; small- midscale, only PVE, change pw in GUI
+14.5.3 LDAP: Open, cross-platform, Separate Server
+15.5.4 Active Directory: Windows domain netwoks, LDAP supported, Separate Server
+14.5.6  OpenID: OAuth 2.0
+14.6 2FA: Timebased OTP, WebAuthn, Single use Recovery keys
+14.7 Permission Manegment
+14.7.1 Roles: List of priv
+14.7.3 Priv per Path, Inheritance, NoAccess cancels all others
+14.7.4 Pools: Group of VMs and datastores
