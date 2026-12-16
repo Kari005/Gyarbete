@@ -101,6 +101,20 @@ pveum realm sync <realm>
 
 ##### Sync Options
 
-The configuration options for syncing are found in the `Sync options` of the Add/Edit window of the `Authentication` panel. The options for deciding what is synced are as follows:
+The configuration options for syncing are found in the `Sync options` of the Add/Edit window of the `Authentication` panel. The main options for deciding what is synced are as follows:
 
 + `Bind User (bind_dn)`: Refers to the LDAP account used to query users and groups
++ Groupname attribute `(group_name_attr)`: This represents the users groups. Character limitions of `user.cfg` are still respected and synced groups get the `-$realm` sufix to avoid conflicts.
++ `Email attribute`: If the LDAP server specifies user email address.
++ `User Filter (filter)`: For filtering optitions that target specific users
++ `Group Filter (group_filter)`: For filtering optitions that target specific groups
+
+One can also configure the behavior of the sync operation itself. This can be done either as parameters before the sync or via defaults with the realm optition `sync-defaults-options`. The main options for syncing are:
+
++ `Scope (scope)`: The scope of the sync, can be `users`, `groups` or `both`
++ `Enable new (enable-new)`: If `true` newly synced users are enabled, deafualt is `true`
++ `Remove Vanished (remove-vanished)`: A list of options that determine whether or not they are removed when they are not returned form the sync response. the options are:
+  + `ACL (acl)`: Remove ACLs of users and groups that are not returnd in the sync response, usally used alongside `Entry`.
+  + `Entry (entry)`: Removes enstries (e.g. users and groups) when not returnd in the sync response.
+  + `Properties (properties)` Removes properties of entries when a user did not contain them in a sync response, including properties never set by a sync. Exeptions are tokens and the enable flag, they are always retained.
++ `Preview (dry-run)`: No data is written to the config if one only wants to see what would get synced to `user.cfg`.
